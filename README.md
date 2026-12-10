@@ -8,7 +8,7 @@ A Python script that automatically fetches daily prayer times and sends them via
 - 📧 Sends automated email via Microsoft Outlook
 - 🔄 3 API fallback system to ensure reliability
 - 📅 Displays both Masihi & Hijri date
-- 💬 Random Islamic quotes from Al-Quran
+- 💬 Random Islamic quotes
 - 📝 Logging system for tracking success/errors
 - 🗓️ Compatible with Windows Task Scheduler
 
