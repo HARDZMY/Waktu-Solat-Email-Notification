@@ -1,7 +1,7 @@
 # Automated Email for Prayer Time
 # Created By       : HARDZMY
 # Created Date     : 21 October 2024
-# Last Update      : 09 December 2026
+# Last Update      : 10 December 2026
 
 # Import Libraries
 import win32com.client                                      # Outlook Email
@@ -14,7 +14,7 @@ ZONE_CODE       = "SGR01"                                   # JAKIM Zone Code
 ZONE_NAME       = "Hulu Langat"                             # Zone Name
 TARGET_STATE    = "Selangor"                                # Target State
 TARGET_ZONE     = "Hulu Langat"                             # Target Zone / Daerah
-EMAIL_RECIPIENT = "hazmihashim11@gmail.com"                 # Email Receipient
+EMAIL_RECIPIENT = ""
 LOG_FILE        = "log.txt"
 
 # Islamic Quotes
@@ -22,7 +22,7 @@ ISLAMIC_QUOTES = [
     "Sesungguhnya solat itu mencegah dari perbuatan keji dan mungkar. (Surah Al-Ankabut: 45)",
     "Mintalah pertolongan (kepada Allah) dengan sabar dan solat. (Surah Al-Baqarah: 45)",
     "Jadikanlah sabar dan solat sebagai penolongmu. Sesungguhnya Allah bersama orang-orang yang sabar. (Surah Al-Baqarah: 153)",
-    "Peliharalah semua solat dan solat Wusta (solat Asar). (Surah Al-Baqarah: 238)",
+    "Peliharalah kamu (kerjakanlah dengan tetap dan sempurna pada waktunya) segala sembahyang fardu, khasnya sembahyang Wusta (sembahyang Asar), dan berdirilah kerana Allah (dalam sembahyang kamu) dengan taat dan khusyuk. (Surah Al-Baqarah: 238)",
     "Dirikanlah solat, tunaikanlah zakat dan rukuklah bersama orang-orang yang rukuk. (Surah Al-Baqarah: 43)",
     "Dan dirikanlah solat serta tunaikanlah zakat. (Surah Al-Baqarah: 110)",
     "Sesungguhnya orang-orang yang beriman, hati mereka menjadi tenteram dengan mengingati Allah. Ingatlah, hanya dengan mengingati Allah hati menjadi tenteram. (Surah Ar-Ra'd: 28)",
@@ -54,7 +54,7 @@ ISLAMIC_QUOTES = [
     "Sesungguhnya Allah menyukai orang-orang yang berbuat baik. (Surah Al-Baqarah: 195)",
     "Dan berbuat baiklah, sesungguhnya Allah menyukai orang-orang yang berbuat baik. (Surah Al-Baqarah: 195)",
     "Janganlah kamu berbuat kerosakan di muka bumi setelah Allah memperbaikinya. (Surah Al-A'raf: 56)",
-    "Sesungguhnya Allah tidak menyukai orang-orang yang melampaui batas. (Surah Al-A'raf: 55)",
+    "Sesungguhnya Allah tidak menyukai orang-orang yang melampaui batas. (Surah Al-Baqarah: 190)",
     "Dan janganlah kamu berjalan di muka bumi dengan sombong. (Surah Al-Isra': 37)",
     "Sesungguhnya Allah tidak menyukai setiap orang yang sombong lagi membanggakan diri. (Surah Luqman: 18)",
     "Dan sederhanakanlah dalam berjalanmu serta lunakkanlah suaramu. (Surah Luqman: 19)",
@@ -66,7 +66,7 @@ ISLAMIC_QUOTES = [
     "Sesungguhnya Allah menyuruh kamu menyampaikan amanah kepada yang berhak menerimanya. (Surah An-Nisa': 58)",
     "Sesungguhnya Allah menyuruh kamu berlaku adil dalam menetapkan hukum. (Surah An-Nisa': 58)",
     "Dan tolong-menolonglah kamu dalam kebajikan dan takwa. (Surah Al-Ma'idah: 2)",
-    "Janganlah kamu tolong-menolong dalam dosa dan permusuhan. (Surah Al-Ma'idah: 2)",
+    "Dan janganlah kamu bertolong-tolongan pada melakukan dosa (maksiat) dan pencerobohan. (Surah Al-Ma'idah: 2)",
     "Wahai orang-orang yang beriman, bertakwalah kepada Allah dan hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok. (Surah Al-Hashr: 18)",
     "Dan janganlah kamu lupa berbuat baik sesama kamu. (Surah Al-Baqarah: 237)",
     "Apa sahaja kebaikan yang kamu kerjakan, Allah mengetahuinya. (Surah Al-Baqarah: 197)",
@@ -80,11 +80,11 @@ ISLAMIC_QUOTES = [
     "Dan Allah mengetahui apa yang kamu kerjakan. (Surah Al-Baqarah: 283)",
     "Sesungguhnya Allah Maha Mengetahui lagi Maha Bijaksana. (Surah An-Nisa': 17)",
     "Sesungguhnya Allah Maha Mendengar lagi Maha Mengetahui. (Surah Al-Baqarah: 256)",
-    "Sesungguhnya Allah Maha Pengampun lagi Maha Penyabar. (Surah Fatir: 41)",
+    "Sesungguhnya Dia adalah Maha Penyantun, lagi Maha Pengampun. (Surah Fatir: 41)",
     "Allah adalah sebaik-baik penjaga dan Dia Maha Penyayang di antara para penyayang. (Surah Yusuf: 64)",
     "Cukuplah Allah bagi kami dan Dia adalah sebaik-baik pelindung. (Surah Ali 'Imran: 173)",
     "Dan barangsiapa yang menyerahkan dirinya kepada Allah sedang dia berbuat baik, maka sesungguhnya dia telah berpegang kepada simpulan tali yang kukuh. (Surah Luqman: 22)",
-    "Katakanlah: Sesungguhnya solatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan seluruh alam. (Surah Al-An'am: 162)",
+    "Katakanlah: Sesungguhnya sembahyangku dan ibadatku, hidupku dan matiku, hanyalah untuk Allah Tuhan yang memelihara dan mentadbirkan sekalian alam. (Surah Al-An'am: 162)",
     "Dan Aku tidak menciptakan jin dan manusia melainkan supaya mereka beribadah kepada-Ku. (Surah Adz-Dzariyat: 56)",
     "Maka dirikanlah solat kerana Tuhanmu dan berkorbanlah. (Surah Al-Kauthar: 2)",
     "Sesungguhnya berjayalah orang-orang yang beriman. (Surah Al-Mu'minun: 1)",
@@ -110,8 +110,7 @@ ISLAMIC_QUOTES = [
     "Dan sesiapa yang mentaati Allah dan Rasul-Nya, mereka itulah orang-orang yang mendapat kemenangan. (Surah An-Nur: 52)",
     "Wahai orang-orang yang beriman, ingatlah Allah dengan ingatan yang sebanyak-banyaknya. (Surah Al-Ahzab: 41)",
     "Dan bertasbihlah kepada-Nya pada waktu pagi dan petang. (Surah Al-Ahzab: 42)",
-    "Dan ingatlah Tuhanmu apabila kamu terlupa. (Surah Al-Kahfi: 24)",
-    "Dan janganlah kamu lupa mengingati Tuhanmu. (Surah Al-Kahfi: 24)",
+    "Dan ingatlah kepada Tuhanmu apabila kamu terlupa. (Surah Al-Kahfi: 24)",
     "Maka apabila kamu telah melaksanakan solat, ingatlah Allah dalam keadaan berdiri, duduk dan berbaring. (Surah An-Nisa': 103)",
     "Sesungguhnya solat itu adalah kewajipan yang ditentukan waktunya atas orang-orang yang beriman. (Surah An-Nisa': 103)",
     "Bacalah apa yang telah diwahyukan kepadamu daripada Kitab dan dirikanlah solat. (Surah Al-Ankabut: 45)",
@@ -128,6 +127,17 @@ ISLAMIC_QUOTES = [
     "Sesungguhnya Allah mencintai orang-orang yang bertaubat dan orang-orang yang menyucikan diri. (Surah Al-Baqarah: 222)",
     "Allah tidak akan menyia-nyiakan amal orang-orang yang berbuat baik. (Surah At-Taubah: 120)",
 ]
+
+# Day Mappings
+day_map = {
+    "Monday"    : "Isnin",
+    "Tuesday"   : "Selasa",
+    "Wednesday" : "Rabu",
+    "Thursday"  : "Khamis",
+    "Friday"    : "Jumaat",
+    "Saturday"  : "Sabtu",
+    "Sunday"    : "Ahad"
+}
 
 # Month Mappings
 month_map = {
@@ -278,13 +288,13 @@ def build_email_body(prayer, quote: str) -> str:
             <div style="text-align: center;">
                 <h2 style="color: #2e7d32; font-family: 'Segoe UI', sans-serif;">🕌 Waktu Solat</h2>
                 <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📅 {date_english} | {hijri_malay}</p>
-                <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📆 {prayer['day']}</p>
+                <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📆 {prayer['day']} ({day_map.get(prayer['day'], '')})</p>
                 <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📍 {TARGET_ZONE}, {TARGET_STATE}</p>
                 <br>
                 <table style="margin: 0 auto; border-collapse: collapse; min-width: 300px; font-family: 'Segoe UI', sans-serif; font-size: 14px;">
                     <thead>
                         <tr style="background-color: #2e7d32; color: white;">
-                            <th style="padding: 10px 16px; text-align: center; font-family: 'Segoe UI', sans-serif; font-size: 14px;"></th>
+                            <th style="padding: 10px 16px; text-align: center; font-family: 'Segoe UI', sans-serif; font-size: 14px;">🕌</th>
                             <th style="padding: 10px 16px; text-align: center; font-family: 'Segoe UI', sans-serif; font-size: 14px;">Solat</th>
                             <th style="padding: 10px 16px; text-align: center; font-family: 'Segoe UI', sans-serif; font-size: 14px;">Waktu</th>
                         </tr>
