@@ -245,7 +245,7 @@ def get_muslimsalat():
                 'maghrib': to_24hr(t['maghrib']),
                 'isha': to_24hr(t['isha'])
             }
-            return prayer, "Muslim Salat API"
+            return prayer, "Muslim Salat"
     except:
         pass
     return None, None
@@ -258,7 +258,7 @@ def get_prayer_times():
         prayer, source = get_muslimsalat()
     return prayer, source
 
-def build_email_body(prayer, quote: str) -> str:
+def build_email_body(prayer, quote: str, api_source: str = "Unknown") -> str:
     if prayer:
         date_english, hijri_malay = format_dates(prayer)
 
@@ -290,6 +290,7 @@ def build_email_body(prayer, quote: str) -> str:
                 <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📅 {date_english} | {hijri_malay}</p>
                 <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📆 {prayer['day']} ({day_map.get(prayer['day'], '')})</p>
                 <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif;">📍 {TARGET_ZONE}, {TARGET_STATE}</p>
+                <p style="margin: 4px 0; font-family: 'Segoe UI', sans-serif; color: #4f4e4e;">🔗 Sumber: {api_source}</p>
                 <br>
                 <table style="margin: 0 auto; border-collapse: collapse; min-width: 300px; font-family: 'Segoe UI', sans-serif; font-size: 14px;">
                     <thead>
@@ -334,7 +335,7 @@ def send_email(body: str) -> None:
 try:
     prayer, api_source = get_prayer_times()
     selected_quote = random.choice(ISLAMIC_QUOTES)
-    email_body = build_email_body(prayer, selected_quote)
+    email_body = build_email_body(prayer, selected_quote, api_source)
     send_email(email_body)
 
     now_str     = datetime.now().strftime("%d.%m.%y | %H:%M:%S")
